@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#163e68">
+<title>RUSSIA: KNOW & TELL — Country Studies Mind Maps</title>
+<style>
+:root{
+  --navy:#153b63; --blue:#24649b; --sky:#62b4e5; --pale:#eaf5fc;
+  --ink:#18334c; --muted:#61788d; --paper:#f5f9fc; --white:#fff;
+  --line:#cfe2f0; --shadow:0 12px 34px rgba(22,62,99,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit}
+.app{min-height:100vh}
+.topbar{height:72px;background:var(--navy);color:white;display:flex;align-items:center;gap:16px;padding:0 24px;position:sticky;top:0;z-index:30;box-shadow:0 5px 20px #102f4c30}
+.menu-button{border:1px solid #ffffff55;background:#ffffff12;color:white;border-radius:12px;width:42px;height:42px;font-size:23px;cursor:pointer;display:grid;place-items:center}
+.brand{display:flex;flex-direction:column;line-height:1.1}
+.brand strong{font-size:15px;letter-spacing:.11em}
+.brand span{font-size:11px;color:#c5e6fa;margin-top:5px;letter-spacing:.08em}
+.top-tag{margin-left:auto;font-size:12px;color:#d7ebf8;border:1px solid #ffffff3b;padding:8px 12px;border-radius:999px}
+.sidebar{position:fixed;z-index:40;inset:0 auto 0 0;width:310px;background:#102f4e;color:white;padding:22px;transform:translateX(-105%);transition:transform .25s ease;box-shadow:20px 0 50px #0c294655;overflow:auto}
+.sidebar.open{transform:translateX(0)}
+.side-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.side-head strong{font-size:13px;letter-spacing:.12em}
+.close-menu{background:#ffffff16;color:white;border:0;border-radius:10px;width:36px;height:36px;font-size:20px;cursor:pointer}
+.nav-label{font-size:10px;color:#8fb8d6;text-transform:uppercase;letter-spacing:.16em;margin:22px 0 8px}
+.nav-item{width:100%;display:flex;align-items:center;gap:11px;text-align:left;background:transparent;color:#e9f5fc;border:0;border-radius:11px;padding:12px 10px;cursor:pointer;font-size:14px;margin:3px 0}
+.nav-item:hover,.nav-item.active{background:#ffffff19}
+.nav-item .num{width:27px;height:27px;border-radius:8px;background:#ffffff17;display:grid;place-items:center;font-size:11px;color:#a9dafa}
+.overlay{position:fixed;inset:0;background:#061b2c77;z-index:35;display:none}
+.overlay.show{display:block}
+main{max-width:1200px;margin:0 auto;padding:34px 26px 48px}
+.hero{background:linear-gradient(120deg,#163e68,#246da5 62%,#5aa9d7);border-radius:24px;padding:36px 38px;color:white;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff26;border-radius:50%;right:-80px;top:-170px;box-shadow:0 0 0 35px #ffffff0c,0 0 0 75px #ffffff08}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#c4e8fb;font-weight:700}
+.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.02;letter-spacing:.045em;margin:14px 0 8px;max-width:760px}
+.hero .ru-title{font-size:19px;color:#d7effc;margin:0 0 18px}
+.hero p{max-width:720px;color:#edf8ff;line-height:1.65;margin:0;font-size:14px}
+.hero-note{display:inline-block;margin-top:22px;padding:9px 13px;background:#ffffff17;border:1px solid #ffffff35;border-radius:10px;font-size:12px;color:#e7f5fd}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:34px 0 16px}
+.section-head h2{margin:0;color:var(--navy);font-size:23px}
+.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.pill{font-size:11px;color:#28628e;background:#e2f2fc;border:1px solid #c5e4f5;border-radius:999px;padding:7px 11px;white-space:nowrap}
+.intro-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.info-card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 6px 20px #1b52740a}
+.info-card h3{margin:0 0 8px;font-size:15px;color:var(--navy)}
+.info-card p{font-size:13px;line-height:1.65;color:#4f687e;margin:0}
+.info-card p+p{margin-top:9px}
+.map-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.map-tile{border:1px solid var(--line);background:white;border-radius:18px;padding:18px;display:flex;gap:14px;align-items:flex-start;text-align:left;cursor:pointer;box-shadow:0 6px 20px #1b52740a;transition:.18s}
+.map-tile:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#8fc5e7}
+.tile-icon{width:46px;height:46px;flex:0 0 46px;border-radius:13px;background:linear-gradient(145deg,#1e5687,#55a9dc);color:white;display:grid;place-items:center;font-size:21px}
+.tile-copy strong{display:block;color:var(--navy);font-size:14px;margin:2px 0 5px}
+.tile-copy span{display:block;color:#647c90;font-size:12px;line-height:1.5}
+.tile-copy em{display:block;color:#2775a8;font-size:11px;font-style:normal;margin-top:7px}
+.page{display:none}
+.page.active{display:block}
+.page-title{margin:5px 0 4px;color:var(--navy);font-size:clamp(25px,4vw,36px)}
+.page-subtitle{color:#2775a8;font-size:16px;margin:0 0 8px}
+.page-description{max-width:850px;color:#61788d;font-size:13px;line-height:1.65;margin:0 0 24px}
+.central-node{background:linear-gradient(115deg,#153b63,#2878b0);color:white;border-radius:18px;padding:18px 22px;text-align:center;max-width:500px;margin:0 auto 0;box-shadow:var(--shadow);position:relative}
+.central-node strong{display:block;font-size:21px;letter-spacing:.08em}
+.central-node span{display:block;font-size:12px;color:#d8effc;margin-top:5px}
+.central-node:after{content:"";position:absolute;left:50%;bottom:-24px;height:24px;border-left:2px solid #8abbdc}
+.branch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;position:relative;padding-top:24px}
+.branch-grid:before{content:"";position:absolute;top:0;left:16.66%;right:16.66%;border-top:2px solid #8abbdc}
+.branch-card{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 7px 22px #164b7010;position:relative;min-width:0}
+.branch-card:before{content:"";position:absolute;top:-24px;left:50%;height:24px;border-left:2px solid #8abbdc}
+.card-image{height:150px;background:linear-gradient(135deg,#c8e5f6,#6faed3);position:relative;overflow:hidden}
+.card-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.branch-card:hover .card-image img{transform:scale(1.04)}
+.image-credit{position:absolute;bottom:7px;right:8px;background:#092b45a8;color:#fff;border-radius:5px;padding:3px 6px;font-size:9px}
+.card-body{padding:15px}
+.card-body h3{font-size:15px;color:var(--navy);margin:0 0 3px}
+.card-body .translation{font-size:11px;color:#3180b2;margin:0 0 9px;font-weight:600}
+.card-body .translation-text{font-size:11px;color:#71879a;line-height:1.55;margin:7px 0 0;padding-left:9px;border-left:2px solid #c6e3f4}
+.card-body p{font-size:12px;line-height:1.55;color:#566f84;margin:0}
+.card-body .facts{margin-top:11px;padding-top:10px;border-top:1px solid #e5eef5;font-size:11px;color:#3f617b;line-height:1.6}
+.card-body .facts b{color:#1d527d}
+.word-bank{margin-top:24px;background:#eaf5fc;border:1px solid #cce4f4;border-radius:16px;padding:17px 19px}
+.word-bank h3{font-size:13px;color:var(--navy);margin:0 0 9px}
+.word-bank p{font-size:12px;color:#46677f;line-height:1.7;margin:0}
+.word-bank .ru{color:#6a8294;margin-top:5px}
+.exam-tip{margin-top:15px;border-left:4px solid var(--sky);background:white;border-radius:0 13px 13px 0;padding:14px 17px;box-shadow:0 4px 16px #17496a0a}
+.exam-tip strong{display:block;color:var(--navy);font-size:12px;margin-bottom:4px}
+.exam-tip p{font-size:12px;color:#5a7184;line-height:1.55;margin:0}
+.back-home{border:1px solid #b9d8eb;background:#fff;color:#236a9d;border-radius:10px;padding:9px 13px;font-size:12px;cursor:pointer;margin:0 0 18px}
+.site-footer{margin-top:42px;border-top:1px solid var(--line);padding:20px 2px 0;color:#6b8295;font-size:11px;line-height:1.8}
+.site-footer strong{color:#315d7d}
+.loading{font-size:11px;color:#5f8299;padding:12px}
+@media(max-width:900px){.branch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.branch-grid:before{left:25%;right:25%}.intro-grid{grid-template-columns:1fr}}
+@media(max-width:620px){main{padding:22px 15px 35px}.topbar{padding:0 14px;height:64px}.top-tag{display:none}.hero{padding:27px 22px;border-radius:19px}.map-list{grid-template-columns:1fr}.branch-grid{grid-template-columns:1fr;gap:15px}.branch-grid:before{display:none}.branch-card:before{display:none}.central-node{margin-bottom:16px}.card-image{height:185px}.section-head{align-items:flex-start;flex-direction:column}.hero h1{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <button class="menu-button" id="openMenu" aria-label="Open navigation">☰</button>
+    <div class="brand"><strong>RUSSIA: KNOW & TELL</strong><span>COUNTRY STUDIES • ENGLISH LANGUAGE USE</span></div>
+    <div class="top-tag">MIND MAPS / ИНТЕЛЛЕКТ-КАРТЫ</div>
+  </header>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="side-head"><strong>CONTENTS / СОДЕРЖАНИЕ</strong><button class="close-menu" id="closeMenu" aria-label="Close navigation">×</button></div>
+    <button class="nav-item active" data-page="home"><span class="num">⌂</span><span>Home <small> / Главная</small></span></button>
+    <div class="nav-label">Mind maps / Интеллект-карты</div>
+    <div id="navMaps"></div>
+    <div class="nav-label">About the project / О проекте</div>
+    <button class="nav-item" data-page="about"><span class="num">i</span><span>How to use <small> / Как пользоваться</small></span></button>
+  </aside>
+
+  <main>
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="eyebrow">A visual country studies guide</div>
+        <h1>RUSSIA: KNOW & TELL</h1>
+        <div class="ru-title">Знай и расскажи о России</div>
+        <p>An interactive collection of mind maps about Russia: its geography, history, culture, traditions and people. Learn the key facts and practise presenting them in English.</p>
+        <div class="hero-note">A learning resource for English Language USE preparation / Учебный материал для подготовки к ЕГЭ по английскому языку</div>
+      </div>
+
+      <div class="section-head"><div><h2>Welcome to the guide</h2><p>Добро пожаловать в страноведческий навигатор</p></div><span class="pill">5 thematic maps / 5 тематических карт</span></div>
+      <div class="intro-grid">
+        <article class="info-card">
+          <h3>What is this project? / Что это за проект?</h3>
+          <p>This guide helps students organise country-specific knowledge about Russia and use it when speaking or writing in English. Each mind map brings together key places, events, people and cultural concepts.</p>
+          <p>Навигатор помогает систематизировать знания о России и использовать их при устных и письменных ответах на английском языке. Каждая карта объединяет важные места, события, личности и культурные понятия.</p>
+        </article>
+        <article class="info-card">
+          <h3>How to study / Как заниматься</h3>
+          <p>Choose a topic, explore the cards, learn the key facts and practise describing each object in your own words.</p>
+          <p>Выберите направление, изучите карточки, запомните основные факты и потренируйтесь самостоятельно описывать каждый объект.</p>
+        </article>
+      </div>
+      <div class="section-head"><div><h2>Explore the mind maps</h2><p>Выберите тематическое направление</p></div></div>
+      <div class="map-list" id="homeMaps"></div>
+      <div class="exam-tip"><strong>IMPORTANT / ВАЖНО</strong><p>This guide is a learning resource, not a prediction of a specific exam paper or a list of guaranteed questions. The topics are organised for revision and practice. / Это учебный материал, а не прогноз конкретного варианта ЕГЭ и не перечень гарантированных вопросов.</p></div>
+    </section>
+
+    <section class="page" id="page-map"></section>
+    <section class="page" id="page-about">
+      <button class="back-home" data-page="home">← Back to home / На главную</button>
+      <h1 class="page-title">How to use this guide</h1>
+      <p class="page-subtitle">Как пользоваться навигатором</p>
+      <p class="page-description">The guide is designed to help students build a connected picture of Russia rather than memorise isolated facts. Use the English descriptions as speaking and writing practice, and the Russian notes as a quick reference.</p>
+      <div class="info-card">
+        <h3>Study strategy / Принцип подготовки</h3>
+        <p><b>1. Identify the object.</b> Say what it is: a city, museum, historical event, tradition or famous person.<br><span class="translation">Определите объект: город, музей, историческое событие, традиция или известная личность.</span></p>
+        <p><b>2. Give the context.</b> Explain where it is, when it appeared or what period it belongs to.<br><span class="translation">Дайте контекст: где находится объект, когда появился или с каким периодом связан.</span></p>
+        <p><b>3. Explain its importance.</b> Say what it is famous for and why it matters.<br><span class="translation">Объясните значение: чем он известен и почему важен.</span></p>
+        <p><b>4. Make it personal.</b> Add why you would recommend visiting, learning about or remembering it.<br><span class="translation">Добавьте личное отношение: почему вы рекомендуете посетить это место, узнать о нём или помнить о нём.</span></p>
+      </div>
+      <div class="word-bank"><h3>Useful speaking frames / Полезные речевые конструкции</h3><p>It is located in… • It is famous for… • It was founded in… • It played an important role in… • It is an important part of Russia’s cultural heritage.</p><p class="ru">Находится в… • Известен благодаря… • Был основан в… • Играл важную роль в… • Является важной частью культурного наследия России.</p></div>
+    </section>
+
+    <footer class="site-footer">
+      <strong>Developed by a student of Class 10.1, MAOU “Lyceum No. 22 ‘Nadezhda Sibiri’”</strong><br>
+      <span>Разработал ученик 10.1 класса МАОУ «Лицей № 22 „Надежда Сибири“»</span><br>
+      <strong>Project supervisor: Natalya Petrovna Tayushko, Candidate of Pedagogical Sciences, English teacher, Highest Qualification Category</strong><br>
+      <span>Руководитель: Наталья Петровна Таюшко, кандидат педагогических наук, учитель английского языка высшей квалификационной категории.</span>
+    </footer>
+  </main>
+</div>
+
+<script>
+const maps = [
+ {id:"geography",icon:"⌖",title:"Geography & Tourism",ru:"География и туризм",desc:"Explore Russia’s regions, cities, natural wonders and tourist destinations.",ruDesc:"Регионы, города, природные достопримечательности и туристические направления России.",center:"RUSSIA",centerSub:"GEOGRAPHY • REGIONS • TRAVEL",words:"largest country by area • capital • region • peninsula • mountain range • nature reserve • landmark • sightseeing • ecotourism",wordsRu:"крупнейшая по площади страна • столица • регион • полуостров • горный хребет • заповедник • достопримечательность • осмотр достопримечательностей • экотуризм",tip:"When describing a place, explain where it is, what makes it special and what visitors can see there.",tipRu:"Описывая место, укажите, где оно находится, чем примечательно и что могут увидеть туристы.",cards:[
+  ["Russia at a glance","Россия: общая характеристика","Russia is the largest country in the world by area. It stretches across Eastern Europe and Northern Asia, and its capital is Moscow.","Россия — крупнейшая страна мира по площади. Она расположена в Восточной Европе и Северной Азии, а её столица — Москва.","11 time zones • Arctic and Pacific oceans • the Urals are a conventional Europe–Asia boundary","russia landscape panorama"],
+  ["Kamchatka","Камчатка","A peninsula in the Russian Far East, famous for volcanoes, geysers, hot springs and spectacular wildlife.","Полуостров на Дальнем Востоке России, известный вулканами, гейзерами, горячими источниками и разнообразием дикой природы.","Klyuchevskoy Volcano • Valley of Geysers • Kronotsky Nature Reserve • ecotourism","Kamchatka volcano landscape"],
+  ["Tatarstan & Kazan","Татарстан и Казань","Tatarstan is a republic in the Volga region. Kazan is its capital and a meeting point of Tatar and Russian cultural traditions.","Татарстан — республика в Поволжье. Его столица Казань — место взаимодействия татарских и русских культурных традиций.","Kazan Kremlin • Kul Sharif Mosque • Söyembikä Tower • Sabantuy","Kazan Kremlin Kul Sharif Mosque"],
+  ["Moscow & Zaryadye Park","Москва и парк «Зарядье»","Moscow is the capital of Russia. Zaryadye Park, opened in 2017, is located near Red Square and the Kremlin.","Москва — столица России. Парк «Зарядье», открытый в 2017 году, расположен рядом с Красной площадью и Кремлём.","Red Square • St Basil’s Cathedral • Floating Bridge • landscape zones","Moscow Red Square Kremlin"],
+  ["Saint Petersburg","Санкт-Петербург","Founded by Peter the Great in 1703, Saint Petersburg was the capital of the Russian Empire from 1712 to 1918.","Санкт-Петербург был основан Петром I в 1703 году и являлся столицей Российской империи с 1712 по 1918 год.","Hermitage • Peter and Paul Fortress • Peterhof • White Nights","Saint Petersburg Palace Square Hermitage"],
+  ["Izmailovo & Kolomenskoye","Измайлово и Коломенское","These Moscow sites are connected with Russia’s royal past. Kolomenskoye was a royal estate; historic Izmailovo was associated with the Romanov dynasty.","Эти московские места связаны с царским прошлым России. Коломенское было царской усадьбой, а историческое Измайлово связано с династией Романовых.","Church of the Ascension • royal residence • museums and workshops","Kolomenskoye Church of Ascension Moscow"]
+ ]},
+ {id:"history",icon:"⌛",title:"History & Heritage",ru:"История и историческое наследие",desc:"Follow key events, historical places and the ways Russia preserves its past.",ruDesc:"Ключевые события, исторические места и сохранение исторической памяти.",center:"RUSSIA",centerSub:"HISTORY • MEMORY • HERITAGE",words:"historical event • battle • invasion • commander • reform • empire • historical site • memorial • archive • cultural heritage",wordsRu:"историческое событие • сражение • вторжение • командующий • реформа • империя • историческое место • мемориал • архив • культурное наследие",tip:"Put events in context: name the period, the main participants and the historical consequences.",tipRu:"Раскрывайте события в контексте: называйте период, основных участников и исторические последствия.",cards:[
+  ["The Battle of Borodino","Бородинское сражение","The Battle of Borodino took place on 7 September 1812 during Napoleon’s invasion of Russia. The Russian army was commanded by Mikhail Kutuzov.","Бородинское сражение произошло 7 сентября 1812 года во время вторжения Наполеона в Россию. Русской армией командовал Михаил Кутузов.","Napoleon Bonaparte • Mikhail Kutuzov • Pyotr Bagration • Borodino Field","Battle of Borodino monument field"],
+  ["The Great Patriotic War","Великая Отечественная война","The Great Patriotic War lasted from 1941 to 1945. Its memory is preserved through museums, memorials and Victory Day commemorations.","Великая Отечественная война продолжалась с 1941 по 1945 год. Память о ней сохраняют музеи, мемориалы и празднование Дня Победы.","Battle of Moscow • Siege of Leningrad • Stalingrad • Victory Day, 9 May","Moscow Victory Day memorial eternal flame"],
+  ["Peter the Great","Пётр I","Peter the Great ruled Russia from 1682 to 1725. His reforms changed the army, government, education and the development of the navy.","Пётр I правил Россией с 1682 по 1725 год. Его реформы изменили армию, систему управления, образование и развитие флота.","Founded Saint Petersburg in 1703 • modernisation • reforms","Peter the Great monument Saint Petersburg"],
+  ["Catherine the Great","Екатерина II","Catherine the Great ruled from 1762 to 1796. Her reign is associated with the expansion of the Russian Empire and the ideas of the Enlightenment.","Екатерина II правила с 1762 по 1796 год. Её эпоха связана с расширением Российской империи и распространением идей Просвещения.","Enlightenment • arts • education • imperial history","Catherine the Great portrait painting"],
+  ["Alexander II & the Great Reforms","Александр II и Великие реформы","Alexander II is known for the emancipation of the serfs in 1861 and a series of major reforms in nineteenth-century Russia.","Александр II известен отменой крепостного права в 1861 году и проведением ряда крупных реформ в России XIX века.","Emancipation of the serfs • 1861 • social reforms","Alexander II monument portrait"],
+  ["Historical memory & archives","Историческая память и архивы","Archives, museums, monuments and memorials help preserve documents, evidence and public memory of the past.","Архивы, музеи, памятники и мемориалы помогают сохранять документы, исторические свидетельства и общественную память о прошлом.","archive • historical source • museum-reserve • memorial","Russian historical archive museum"]
+ ]},
+ {id:"culture",icon:"✦",title:"Culture & Traditions",ru:"Культура и традиции",desc:"Discover Russian holidays, cuisine, museums, art, literature and folk crafts.",ruDesc:"Праздники, кухня, музеи, искусство, литература и народные промыслы.",center:"RUSSIA",centerSub:"CULTURE • ART • TRADITIONS",words:"cultural heritage • tradition • celebration • cuisine • folk craft • exhibition • masterpiece • literature • ceramics • souvenir",wordsRu:"культурное наследие • традиция • праздник • кухня • народный промысел • выставка • шедевр • литература • керамика • сувенир",tip:"For a tradition or cultural object, describe its origins, materials or ingredients, key features and meaning.",tipRu:"Описывая традицию или предмет культуры, расскажите о происхождении, материалах или ингредиентах, особенностях и значении.",cards:[
+  ["Russian Ballet","Русский балет","Russian ballet is internationally recognised for its artistic tradition, technique and major theatres, including the Bolshoi and the Mariinsky.","Русский балет известен во всём мире своими художественными традициями, техникой исполнения и знаменитыми театрами, включая Большой и Мариинский.","Pyotr Tchaikovsky • Swan Lake • The Nutcracker • Anna Pavlova","Bolshoi Theatre ballet performance"],
+  ["Russian Museums","Музеи России","Russian museums preserve and present the country’s artistic, historical and cultural heritage.","Российские музеи сохраняют и представляют художественное, историческое и культурное наследие страны.","Hermitage • Tretyakov Gallery • Russian Museum • State Historical Museum","Hermitage Museum Saint Petersburg interior"],
+  ["Russian Art","Русское изобразительное искусство","Russian artists worked in many styles, from realistic landscapes and historical paintings to avant-garde experiments.","Российские художники работали в разных направлениях — от реалистических пейзажей и исторической живописи до авангардных экспериментов.","Ilya Repin • Ivan Shishkin • Isaac Levitan • Wassily Kandinsky • Kazimir Malevich","Russian painting art gallery"],
+  ["Traditional Russian Cuisine","Традиционная русская кухня","Russian cuisine includes soups, dumplings, pancakes and many regional dishes. Food traditions vary across the country.","Русская кухня включает супы, изделия из теста с начинкой, блины и множество региональных блюд. Кулинарные традиции различаются в разных частях страны.","shchi • pelmeni • blini • okroshka • syrniki • pirozhki","Russian traditional food blini pelmeni soup"],
+  ["Holidays & Maslenitsa","Праздники и Масленица","Russian holidays combine family customs, public celebrations and historical or religious traditions. Maslenitsa marks the farewell to winter before Lent.","Российские праздники объединяют семейные обычаи, массовые гулянья, исторические и религиозные традиции. Масленица символизирует проводы зимы перед Великим постом.","New Year • Victory Day • Russia Day • blini • folk games","Maslenitsa festival pancakes"],
+  ["Folk Crafts & Souvenirs","Народные промыслы и сувениры","Traditional crafts reflect regional skills, decorative styles and local materials. They are often represented by ceramics, painted objects and textiles.","Народные промыслы отражают региональные ремесленные навыки, декоративные стили и использование местных материалов. Среди них — керамика, расписные изделия и текстиль.","Gzhel • Khokhloma • Zhostovo • Palekh • matryoshka","Gzhel blue white ceramics Russian folk craft"]
+ ]},
+ {id:"people",icon:"★",title:"Outstanding People",ru:"Выдающиеся люди",desc:"Meet the writers, scientists, artists, composers, explorers and historical figures who shaped Russia.",ruDesc:"Писатели, учёные, художники, композиторы, путешественники и исторические деятели России.",center:"RUSSIA",centerSub:"PEOPLE • ACHIEVEMENTS • IDEAS",words:"statesperson • writer • poet • scientist • inventor • composer • artist • explorer • cosmonaut • achievement • contribution",wordsRu:"государственный деятель • писатель • поэт • учёный • изобретатель • композитор • художник • путешественник • космонавт • достижение • вклад",tip:"Use a simple structure: who the person was, what field they worked in, what they achieved and why they are remembered.",tipRu:"Используйте простую структуру: кем был человек, в какой области работал, чего достиг и почему его помнят.",cards:[
+  ["Alexander Pushkin","Александр Пушкин","Alexander Pushkin is one of the most important Russian poets and a key figure in the development of modern Russian literature.","Александр Пушкин — один из важнейших русских поэтов и ключевая фигура в становлении современной русской литературы.","Eugene Onegin • The Captain’s Daughter • Ruslan and Ludmila","Alexander Pushkin monument Moscow"],
+  ["Writers & Poets","Писатели и поэты","Russian literature includes writers whose works explore history, society, human nature and moral questions.","Русская литература включает произведения авторов, исследующих историю, общество, человеческую природу и нравственные вопросы.","Leo Tolstoy • Fyodor Dostoevsky • Anton Chekhov • Anna Akhmatova","Russian writers literature portraits"],
+  ["Scientists & Inventors","Учёные и изобретатели","Russian scientists made important contributions to chemistry, medicine, mathematics and the study of space.","Российские и советские учёные внесли значительный вклад в химию, медицину, математику и исследование космоса.","Dmitri Mendeleev • Ivan Pavlov • Sofia Kovalevskaya • Mikhail Lomonosov","Mendeleev periodic table portrait science"],
+  ["Space Pioneers","Покорители космоса","The Soviet space programme achieved several milestones, including the first artificial satellite and the first human spaceflight.","Советская космическая программа достигла ряда исторических рубежей, включая запуск первого искусственного спутника и первый полёт человека в космос.","Sputnik 1 • Yuri Gagarin • Valentina Tereshkova • Alexei Leonov • Sergei Korolev","Yuri Gagarin space monument"],
+  ["Artists & Composers","Художники и композиторы","Russian visual arts and music have influenced cultural life around the world, from classical ballet scores to avant-garde painting.","Российское изобразительное искусство и музыка оказали влияние на мировую культуру — от музыки для классического балета до авангардной живописи.","Tchaikovsky • Rachmaninoff • Repin • Shishkin • Malevich","Tchaikovsky composer portrait painting"],
+  ["Travellers & Explorers","Путешественники и исследователи","Russian explorers travelled across Eurasia, the Pacific and other regions, contributing to geographical knowledge.","Российские путешественники и исследователи изучали Евразию, Тихоокеанский регион и другие территории, расширяя географические знания.","Afanasy Nikitin • Vitus Bering • Kruzenshtern • Bellingshausen • Lazarev","Russian explorer expedition historical painting"]
+ ]},
+ {id:"everyday",icon:"◎",title:"Everyday Life & Modern Russia",ru:"Повседневная жизнь и современная Россия",desc:"Explore education, youth interests, science, urban spaces and contemporary society.",ruDesc:"Образование, интересы молодёжи, наука, городская среда и современное общество.",center:"RUSSIA",centerSub:"EDUCATION • YOUTH • MODERN LIFE",words:"education system • secondary school • university • extracurricular activity • volunteering • hobby • research centre • urban environment",wordsRu:"система образования • средняя школа • университет • внеурочная деятельность • волонтёрство • увлечение • научный центр • городская среда",tip:"Connect everyday topics with your own experience: compare, give examples and explain why they matter to young people.",tipRu:"Связывайте повседневные темы с личным опытом: сравнивайте, приводите примеры и объясняйте, почему они важны для молодёжи.",cards:[
+  ["School Education","Школьное образование","School education in Russia includes primary, basic general and secondary general education. Students usually take the USE after Grade 11.","Школьное образование в России включает начальное общее, основное общее и среднее общее образование. ЕГЭ обычно сдают после 11-го класса.","11 grades • OGE after Grade 9 • USE after Grade 11","Russian school classroom students"],
+  ["Hobbies of Teenagers","Увлечения подростков","Teenagers take part in sports, music, reading, creative activities, volunteering, travel and digital hobbies.","Подростки занимаются спортом, музыкой, чтением, творчеством, волонтёрством, путешествиями и цифровыми увлечениями.","free time • extracurricular activities • youth projects","teenagers hobbies sports music reading"],
+  ["Science & Education","Наука и образование","Universities and research centres contribute to scientific development and train specialists in different fields.","Университеты и научные центры способствуют развитию науки и готовят специалистов в различных областях.","Moscow State University • Russian Academy of Sciences • Akademgorodok","Novosibirsk Akademgorodok science campus"],
+  ["Modern Urban Spaces","Современные городские пространства","Modern public spaces combine recreation, architecture, culture and technology. Zaryadye Park is one example in central Moscow.","Современные общественные пространства объединяют отдых, архитектуру, культуру и технологии. Один из примеров в центре Москвы — парк «Зарядье».","public space • urban environment • landscape design • media centre","Zaryadye Park floating bridge Moscow"],
+  ["Volunteering & Community","Волонтёрство и общественная деятельность","Volunteering gives young people opportunities to support local communities, develop skills and take part in social projects.","Волонтёрство даёт молодым людям возможность помогать местным сообществам, развивать навыки и участвовать в социальных проектах.","volunteer • community project • civic engagement • teamwork","young volunteers community project"],
+  ["Nature & Environmental Awareness","Природа и экологическая ответственность","Environmental topics include protecting biodiversity, reducing pollution and preserving unique natural areas such as Lake Baikal.","Экологическая тематика включает защиту биоразнообразия, сокращение загрязнения и сохранение уникальных природных территорий, таких как озеро Байкал.","biodiversity • pollution • conservation • national park","Lake Baikal winter aerial"]
+ ]}
+];
+
+const navMaps=document.getElementById("navMaps");
+const homeMaps=document.getElementById("homeMaps");
+const sidebar=document.getElementById("sidebar");
+const overlay=document.getElementById("overlay");
+const mapPage=document.getElementById("page-map");
+function openNav(){sidebar.classList.add("open");overlay.classList.add("show")}
+function closeNav(){sidebar.classList.remove("open");overlay.classList.remove("show")}
+document.getElementById("openMenu").addEventListener("click",openNav);
+document.getElementById("closeMenu").addEventListener("click",closeNav);
+overlay.addEventListener("click",closeNav);
+
+maps.forEach((m,i)=>{
+ const nav=document.createElement("button");nav.className="nav-item";nav.dataset.map=m.id;
+ nav.innerHTML=`<span class="num">${String(i+1).padStart(2,"0")}</span><span>${m.title}<small> / ${m.ru}</small></span>`;
+ nav.addEventListener("click",()=>showMap(m.id));navMaps.appendChild(nav);
+ const tile=document.createElement("button");tile.className="map-tile";
+ tile.innerHTML=`<span class="tile-icon">${m.icon}</span><span class="tile-copy"><strong>${m.title}</strong><span>${m.desc}</span><em>${m.ru}</em></span>`;
+ tile.addEventListener("click",()=>showMap(m.id));homeMaps.appendChild(tile);
+});
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById("page-"+id).classList.add("active");
+ document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("active",n.dataset.page===id));
+ closeNav();window.scrollTo({top:0,behavior:"smooth"});
+}
+function showMap(id){
+ const m=maps.find(x=>x.id===id);if(!m)return;
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ mapPage.classList.add("active");
+ document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("active",n.dataset.map===id));
+ mapPage.innerHTML=`
+  <button class="back-home" data-home>← Home / На главную</button>
+  <h1 class="page-title">${m.title}</h1><p class="page-subtitle">${m.ru}</p>
+  <p class="page-description">${m.desc}<br><span>${m.ruDesc}</span></p>
+  <div class="central-node"><strong>${m.center}</strong><span>${m.centerSub}</span></div>
+  <div class="branch-grid">${m.cards.map((c,i)=>`
+    <article class="branch-card">
+      <div class="card-image"><img loading="lazy" alt="${c[0]}" data-search="${encodeURIComponent(c[5])}"><span class="image-credit">Image source / Источник изображения</span></div>
+      <div class="card-body"><h3>${c[0]}</h3><p class="translation">${c[1]}</p><p>${c[2]}</p><p class="translation-text">${c[3]}</p><div class="facts"><b>Key facts / Ключевые факты:</b><br>${c[4]}</div></div>
+    </article>`).join("")}</div>
+  <div class="word-bank"><h3>Key vocabulary / Ключевая лексика</h3><p>${m.words}</p><p class="ru">${m.wordsRu}</p></div>
+  <div class="exam-tip"><strong>HOW TO USE THIS TOPIC / КАК РАСКРЫВАТЬ ТЕМУ</strong><p>${m.tip}<br><span>${m.tipRu}</span></p></div>`;
+ mapPage.querySelector("[data-home]").addEventListener("click",()=>showPage("home"));
+ mapPage.querySelectorAll("img[data-search]").forEach(img=>loadCommonsImage(img));
+ closeNav();window.scrollTo({top:0,behavior:"smooth"});
+}
+function loadCommonsImage(img){
+ const query=decodeURIComponent(img.dataset.search||"");
+ const api="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent("filetype:bitmap "+query)+"&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=720&format=json&origin=*";
+ fetch(api).then(r=>r.json()).then(data=>{
+   const pages=data.query&&data.query.pages?Object.values(data.query.pages):[];
+   const info=pages[0]&&pages[0].imageinfo&&pages[0].imageinfo[0];
+   if(info){
+     img.src=info.thumburl||info.url;
+     const credit=img.parentElement.querySelector(".image-credit");
+     const meta=info.extmetadata||{};
+     const artist=(meta.Artist&&meta.Artist.value?meta.Artist.value.replace(/<[^>]*>/g,"").replace(/&[^;]+;/g," ").trim():"");
+     const license=(meta.LicenseShortName&&meta.LicenseShortName.value?meta.LicenseShortName.value:"");
+     credit.textContent=[artist,license,"Wikimedia Commons"].filter(Boolean).join(" · ").slice(0,110);
+     if(info.descriptionurl){credit.style.cursor="pointer";credit.title="Open image source and licence details";credit.addEventListener("click",()=>window.open(info.descriptionurl,"_blank","noopener"));}
+     img.onerror=()=>{img.parentElement.style.background="linear-gradient(135deg,#b9dced,#548fb8)";img.removeAttribute("src")};
+   }
+   else{img.parentElement.style.background="linear-gradient(135deg,#b9dced,#548fb8)";img.alt=query+" — image unavailable";}
+ }).catch(()=>{img.parentElement.style.background="linear-gradient(135deg,#b9dced,#548fb8)";img.alt=query+" — image unavailable";});
+}
+document.querySelectorAll("[data-page]").forEach(el=>el.addEventListener("click",()=>showPage(el.dataset.page)));
+</script>
+</body>
+</html>
