@@ -86,7 +86,7 @@ main{max-width:1200px;margin:0 auto;padding:34px 26px 48px}
 .word-bank p{font-size:12px;color:#46677f;line-height:1.7;margin:0}
 .word-bank .ru{color:#6a8294;margin-top:5px}
 .exam-tip{margin-top:15px;border-left:4px solid var(--sky);background:white;border-radius:0 13px 13px 0;padding:14px 17px;box-shadow:0 4px 16px #17496a0a}
-.exam-tip strong{display:block;color:var(--navy);font-size:12px;margin-bottom:4px}
+.task37-groups{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}.task37-group{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 16px #17496a0a;overflow:hidden}.task37-group summary{cursor:pointer;list-style:none;padding:17px 20px;display:flex;align-items:center;gap:12px;color:var(--navy);font-weight:750}.task37-group summary::-webkit-details-marker{display:none}.task37-group summary:after{content:"＋";margin-left:auto;color:var(--blue);font-size:20px}.task37-group[open] summary:after{content:"−"}.task37-group summary .count{font-size:11px;color:#527b99;background:var(--pale);border-radius:999px;padding:5px 9px;margin-left:auto}.task37-group summary:after{margin-left:0}.task37-list{padding:0 22px 18px 48px;margin:0}.task37-list li{padding:10px 0 10px 4px;border-top:1px solid #e8f1f7;line-height:1.65;font-size:14px}.task37-list li::marker{color:var(--sky);font-weight:800}.task37-note{font-size:12px;color:var(--muted);padding:0 20px 16px}.exam-tip strong{display:block;color:var(--navy);font-size:12px;margin-bottom:4px}
 .exam-tip p{font-size:12px;color:#5a7184;line-height:1.55;margin:0}
 .back-home{border:1px solid #b9d8eb;background:#fff;color:#236a9d;border-radius:10px;padding:9px 13px;font-size:12px;cursor:pointer;margin:0 0 18px}
 .site-footer{margin-top:42px;border-top:1px solid var(--line);padding:20px 2px 0;color:#6b8295;font-size:11px;line-height:1.8}
@@ -101,7 +101,7 @@ main{max-width:1200px;margin:0 auto;padding:34px 26px 48px}
   <header class="topbar">
     <button class="menu-button" id="openMenu" aria-label="Open navigation">☰</button>
     <div class="brand"><strong>RUSSIA: KNOW & TELL</strong><span>COUNTRY STUDIES • ENGLISH LANGUAGE USE</span></div>
-    <div class="top-tag">MIND MAPS / ИНТЕЛЛЕКТ-КАРТЫ</div>
+    <div class="top-tag">MIND MAPS • TASK 37 / КАРТЫ • ЕГЭ</div>
   </header>
 
   <div class="overlay" id="overlay"></div>
@@ -110,6 +110,8 @@ main{max-width:1200px;margin:0 auto;padding:34px 26px 48px}
     <button class="nav-item active" data-page="home"><span class="num">⌂</span><span>Home <small> / Главная</small></span></button>
     <div class="nav-label">Mind maps / Интеллект-карты</div>
     <div id="navMaps"></div>
+    <div class="nav-label">Exam practice / Практика ЕГЭ</div>
+    <button class="nav-item" data-page="task37"><span class="num">37</span><span>Task 37: E-mail <small> / Задание 37</small></span></button>
     <div class="nav-label">About the project / О проекте</div>
     <button class="nav-item" data-page="about"><span class="num">i</span><span>How to use <small> / Как пользоваться</small></span></button>
   </aside>
@@ -143,6 +145,19 @@ main{max-width:1200px;margin:0 auto;padding:34px 26px 48px}
     </section>
 
     <section class="page" id="page-map"></section>
+    <section class="page" id="page-task37">
+      <button class="back-home" data-page="home">← Back to home / На главную</button>
+      <div class="hero task-hero">
+        <div class="eyebrow">USE English • Writing • Task 37</div>
+        <h1>RUSSIA IN YOUR E-MAIL</h1>
+        <div class="ru-title">Страноведческие вопросы для личного письма</div>
+        <p>A topic bank of Russia-related question sets. Practise answering all three questions in a personal email, using relevant details and your own experience.</p>
+        <div class="hero-note">Question bank based on the uploaded file “E-mail questions about Russia” / Подборка по предоставленному файлу</div>
+      </div>
+      <div class="section-head"><div><h2>Question bank</h2><p>Банк потенциальных тематических блоков — не прогноз конкретного варианта</p></div><span class="pill">31 prompt sets</span></div>
+      <div class="exam-tip"><strong>HOW TO PRACTISE / КАК ТРЕНИРОВАТЬСЯ</strong><p>Choose a block, plan three concise answers, add a personal detail and practise writing a complete informal email. The prompts are for revision and do not guarantee what will appear in the exam.</p></div>
+      <div id="task37Groups" class="task37-groups"></div>
+    </section>
     <section class="page" id="page-about">
       <button class="back-home" data-page="home">← Back to home / На главную</button>
       <h1 class="page-title">How to use this guide</h1>
@@ -375,6 +390,51 @@ addMap("athletes","🏅","Russian Athletes","Российские спортсм
  makeCard("Yelena Isinbayeva","Елена Исинбаева","Yelena Isinbayeva is a Russian pole vaulter and two-time Olympic champion.","Елена Исинбаева — российская прыгунья с шестом и двукратная олимпийская чемпионка.","pole vault • athletics • Olympic champion","Yelena Isinbayeva pole vault")
 ]);
 
+
+const task37Data=[
+ {title:"Cities and places / Города и места",items:[
+ "If I choose St. Petersburg in Russia, what places of interest should I write about? Is St. Petersburg popular among foreign and local tourists, and why? What season is the best to visit St. Petersburg?",
+ "I've decided to write about Moscow. Could you tell me about your city? What is special about your capital? Do you love your city? Why?",
+ "What cities in Russia should we visit, why these? Is it better to travel by rail or by air in Russia? What is the weather like in summer?"]},
+ {title:"Nature and environment / Природа и окружающая среда",items:[
+ "Are there any endangered animals in Russia and what are these? Do you consider helping animals important, why or why not? What can people do to help endangered species?",
+ "What are the environmental issues that are most pressing in Russia today? What are the ways in which people in Russia try to protect the environment? What else do you think people in your country can do to help protect the environment?",
+ "What about the weather in your region this winter? What do you do when it is snowing heavily? What is your favourite season, why?",
+ "Is volunteering popular in Russia today, why yes or no? What environmental issues do teenagers discuss today? What do you do to help our planet?"]},
+ {title:"Traditions and celebrations / Традиции и праздники",items:[
+ "How do Russians celebrate the New Year? What are some special New Year dishes? How does your family celebrate the New Year?",
+ "Which birthday gifts are popular in Russia? How do you usually celebrate your birthday? What is the best gift you've ever got?"]},
+ {title:"Food / Еда",items:[
+ "What kind of food do Russian people eat most often? How have your food preferences changed since you were a kid? Do you think your food preferences will continue to change as you get older, why or why not?",
+ "How often do you eat out? Is eating out popular with young people in Russia, and why or why not? What traditional Russian dishes do you like?",
+ "I want to write about the Russian cuisine. What traditional dishes are popular in your country? What national dish is the easiest to cook? What ingredients are needed to cook it?"]},
+ {title:"Jobs and studies / Работа и учёба",items:[
+ "How do Russian teenagers earn their pocket money? What part-time jobs are popular among them? In which sphere would you like to try your hand and why?",
+ "Do many Russian teenagers learn foreign languages? Which foreign languages are popular with Russian young adults today? Which foreign language besides English would you like to study and why?"]},
+ {title:"Hobbies and free time / Увлечения и свободное время",items:[
+ "How do you and your friends spend free time in your region? Which hobbies are popular with teens in Russia? What new hobby would you like to try in the future, and why this one?",
+ "What computer games are most popular with Russian teenagers? How much time do you and your friends spend playing computer games? What else do you use your computer for?",
+ "What are the top leisure activities among Russian teenagers? What hobby do you have, if any at all? Do you think it is important for friends or relatives to share one's hobby, and why or why not?",
+ "What do you use the Internet for? What do you usually download from the Internet? Is it popular with Russian teenagers to have their own blogs or websites, why or why not?",
+ "Where do Russian teenagers spend their summer holidays? What entertainment is popular among them? How do you prefer to spend your free time?",
+ "Do Russian teenagers lead a healthy lifestyle, why or why not? What sports and games are popular among them? How do teenagers spend their free time?",
+ "What kind of shopping do you prefer? Is online shopping popular in your country, and why or why not? What are the possible risks of shopping online?",
+ "What sport activities are popular with Russian teenagers? Do they differ from region to region? Would you like to take up some extreme sports, and why yes or no?"]},
+ {title:"History and science / История и наука",items:[
+ "What is the event in the history of Russia that you are most proud of? What historical person do you think best represents the values of your country? Why is it important to know the history of your country?",
+ "What is the most famous Russian invention? Why is it important to study science at school? What Russian scientist do you think a foreigner should learn about, and why?"]},
+ {title:"Culture / Культура",items:[
+ "What Russian writers are popular with Russian teenagers? Who is your favourite writer? What book of Russian literature do you think a foreigner should read first, and why?",
+ "Is reading a popular hobby with teenagers in Russia? What books do you read in your free time? What book by a Russian writer would you advise me to read in the future, and why this one?",
+ "Is it popular with teenagers to go to the theatre in your country? Are you a theatregoer? Who is your favourite Russian playwright, and why?",
+ "What cultural events are held in your region? How often do you visit such local events? Do you think it is important for teenagers to take part in local cultural events, and why?"]},
+ {title:"Tourism and travel / Туризм и путешествия",items:[
+ "What is your attitude to ecotourism? Is it popular in your country, why or why not? What new opportunities does ecotourism offer?",
+ "What is your attitude to camping? Is it popular with Russian teenagers, and why or why not? What are the best ways to spend the holidays for you and your friends?",
+ "Why do people want to have a dacha? What do they usually do there? How do people usually get there?"]}
+];
+const task37Root=document.getElementById("task37Groups");
+task37Data.forEach((group,i)=>{const details=document.createElement("details");details.className="task37-group";details.open=i===0;details.innerHTML=`<summary><span>${group.title}</span><span class="count">${group.items.length} prompt${group.items.length===1?'':'s'}</span></summary><ol class="task37-list">${group.items.map(q=>`<li>${q}</li>`).join("")}</ol>`;task37Root.appendChild(details);});
 
 const navMaps=document.getElementById("navMaps");
 const homeMaps=document.getElementById("homeMaps");
